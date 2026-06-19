@@ -1,0 +1,237 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 38 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } }
+};
+
+const initialRsvpData = [
+  { id: 1, name: 'Nguyễn Văn Tuấn', status: 'yes', reason: '' },
+  { id: 2, name: 'Trần Thị Mai', status: 'yes', reason: '' },
+  { id: 3, name: 'Lê Hoàng Phong', status: 'no', reason: 'Trùng lịch công tác tại Hà Nội' },
+  { id: 4, name: 'Phạm Ngọc Hân', status: 'yes', reason: '' },
+  { id: 5, name: 'Đặng Thái Sơn', status: 'yes', reason: '' },
+  { id: 6, name: 'Vũ Thị Lan', status: 'no', reason: 'Nghỉ thai sản' },
+  { id: 7, name: 'Bùi Anh Khoa', status: 'yes', reason: '' },
+];
+
+export default function RSVP({ targetDate }) {
+  const rsvpDate = new Date(new Date(targetDate).getTime() - 14 * 864e5);
+  
+  const [showPopup, setShowPopup] = useState(false);
+  const [rsvpList, setRsvpList] = useState(() => {
+    const saved = localStorage.getItem('rsvpList');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return initialRsvpData;
+      }
+    }
+    return initialRsvpData;
+  });
+  const [formData, setFormData] = useState({ name: '', status: 'yes', reason: '' });
+  
+  const [openAccordion, setOpenAccordion] = useState(null); // 'yes', 'no', or null
+
+  useEffect(() => {
+    localStorage.setItem('rsvpList', JSON.stringify(rsvpList));
+  }, [rsvpList]);
+
+  const yesList = rsvpList.filter(item => item.status === 'yes');
+  const noList = rsvpList.filter(item => item.status === 'no');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name.trim()) {
+      alert('Vui lòng nhập tên của bạn!');
+      return;
+    }
+    if (formData.status === 'no' && !formData.reason.trim()) {
+      alert('Vui lòng nhập lý do nếu bạn không thể tham gia nhé!');
+      return;
+    }
+    
+    setRsvpList([{ id: Date.now(), ...formData }, ...rsvpList]);
+    setShowPopup(false);
+    setFormData({ name: '', status: 'yes', reason: '' });
+    // Mở sẵn accordion theo lựa chọn của người dùng sau khi submit
+    setOpenAccordion(formData.status);
+  };
+
+  const toggleAccordion = (type) => {
+    setOpenAccordion(openAccordion === type ? null : type);
+  };
+
+  return (
+    <section style={{ position: 'relative', background: 'var(--bg-dark)', padding: '30px 26px 60px', textAlign: 'center' }}>
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ background: 'linear-gradient(135deg, var(--accent-blue), var(--accent-teal))', borderRadius: '24px', padding: '34px 24px', boxShadow: 'var(--shadow-lg)', marginBottom: '30px' }}>
+        <div style={{ fontSize: '20px', fontWeight: 900, marginBottom: '6px' }}>Cả nhà mình đi nhé?</div>
+        <div style={{ fontSize: '13px', color: '#dbeefb', marginBottom: '22px', lineHeight: 1.5 }}>
+          Xác nhận tham gia với Ban Tổ Chức trước ngày <span style={{ fontWeight: 800 }}>{`${rsvpDate.getDate()}/${rsvpDate.getMonth() + 1}`}</span>
+        </div>
+        <button onClick={() => setShowPopup(true)} className="btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
+          Xác nhận ngay ✋
+        </button>
+        <div style={{ marginTop: '16px', fontSize: '12px', color: '#dbeefb' }}>Hotline BTC: <span style={{ fontWeight: 800 }}>028 0000 0000</span></div>
+      </motion.div>
+
+      {/* Accordion cho danh sách */}
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'left' }}>
+        {/* Accordion Tham gia */}
+        <div style={{ marginBottom: '10px', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <button 
+            onClick={() => toggleAccordion('yes')}
+            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+          >
+            <span>Đã xác nhận tham gia ({yesList.length})</span>
+            <motion.span animate={{ rotate: openAccordion === 'yes' ? 180 : 0 }}>▼</motion.span>
+          </button>
+          <AnimatePresence>
+            {openAccordion === 'yes' && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                style={{ overflow: 'hidden' }}
+              >
+                <div style={{ padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {yesList.map(person => (
+                    <div key={person.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-teal)' }}></span>
+                      {person.name}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Accordion Không tham gia */}
+        <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <button 
+            onClick={() => toggleAccordion('no')}
+            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+          >
+            <span>Tiếc quá không đi được ({noList.length})</span>
+            <motion.span animate={{ rotate: openAccordion === 'no' ? 180 : 0 }}>▼</motion.span>
+          </button>
+          <AnimatePresence>
+            {openAccordion === 'no' && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                style={{ overflow: 'hidden' }}
+              >
+                <div style={{ padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {noList.map(person => (
+                    <div key={person.id} style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', borderLeft: '3px solid var(--accent-orange)' }}>
+                      <div style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '4px' }}>{person.name}</div>
+                      <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Lý do: {person.reason}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.div>
+
+      {/* Popup Form */}
+      <AnimatePresence>
+        {showPopup && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(5px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0, y: 20 }} 
+              animate={{ scale: 1, opacity: 1, y: 0 }} 
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              style={{ background: 'var(--bg-dark)', borderRadius: '24px', padding: '30px 24px', width: '100%', maxWidth: '400px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', position: 'relative' }}
+            >
+              <button 
+                onClick={() => setShowPopup(false)}
+                style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+              >
+                ✕
+              </button>
+              
+              <h3 style={{ margin: '0 0 24px', fontSize: '22px', color: 'var(--text-primary)', textAlign: 'center' }}>Xác nhận tham gia</h3>
+              
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px', textAlign: 'left' }}>
+                <div>
+                  <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: 600 }}>Họ và Tên của bạn</label>
+                  <input 
+                    type="text" 
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    placeholder="Nhập tên của bạn..."
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '15px', fontFamily: 'inherit', outline: 'none' }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: 600 }}>Bạn có tham gia không?</label>
+                  <div style={{ display: 'flex', gap: '10px' }}>
+                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'yes' ? 'var(--accent-teal)' : 'rgba(255,255,255,0.1)'}`, background: formData.status === 'yes' ? 'rgba(22,181,196,0.1)' : 'rgba(0,0,0,0.2)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
+                      <input 
+                        type="radio" 
+                        name="status" 
+                        value="yes" 
+                        checked={formData.status === 'yes'} 
+                        onChange={() => setFormData({...formData, status: 'yes'})}
+                        style={{ display: 'none' }}
+                      />
+                      <span style={{ fontWeight: formData.status === 'yes' ? 700 : 400, color: formData.status === 'yes' ? 'var(--accent-teal)' : 'var(--text-secondary)', display: 'block' }}>Có, chắc chắn!</span>
+                    </label>
+                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'no' ? 'var(--accent-orange)' : 'rgba(255,255,255,0.1)'}`, background: formData.status === 'no' ? 'rgba(247,149,30,0.1)' : 'rgba(0,0,0,0.2)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
+                      <input 
+                        type="radio" 
+                        name="status" 
+                        value="no" 
+                        checked={formData.status === 'no'} 
+                        onChange={() => setFormData({...formData, status: 'no'})}
+                        style={{ display: 'none' }}
+                      />
+                      <span style={{ fontWeight: formData.status === 'no' ? 700 : 400, color: formData.status === 'no' ? 'var(--accent-orange)' : 'var(--text-secondary)', display: 'block' }}>Tiếc quá, không đi được</span>
+                    </label>
+                  </div>
+                </div>
+
+                <AnimatePresence>
+                  {formData.status === 'no' && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0, marginTop: -10 }}
+                      animate={{ height: 'auto', opacity: 1, marginTop: 0 }}
+                      exit={{ height: 0, opacity: 0, marginTop: -10 }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: 600, color: 'var(--accent-orange)' }}>Lý do (bắt buộc)</label>
+                      <textarea 
+                        value={formData.reason}
+                        onChange={(e) => setFormData({...formData, reason: e.target.value})}
+                        placeholder="Chia sẻ lý do bạn không thể tham gia nhé..."
+                        rows={3}
+                        style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '15px', fontFamily: 'inherit', outline: 'none', resize: 'none' }}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <button type="submit" style={{ width: '100%', padding: '14px', borderRadius: '30px', background: 'var(--text-primary)', color: 'var(--bg-dark)', border: 'none', fontSize: '16px', fontWeight: 800, cursor: 'pointer', marginTop: '10px', transition: 'all 0.2s' }}>
+                  Gửi xác nhận
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
