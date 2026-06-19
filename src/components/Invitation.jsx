@@ -8,7 +8,7 @@ const fadeUp = {
 
 export default function Invitation() {
   return (
-    <section style={{ position: 'relative', background: 'linear-gradient(180deg, #0e3a55 0%, var(--accent-teal) 100%)', padding: '14px 10px 70px' }}>
+    <section style={{ position: 'relative', background: 'linear-gradient(180deg, #FFE4A0 0%, var(--accent-cyan) 100%)', padding: '14px 10px 70px' }}>
       <motion.div
         initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp}
         style={{ background: 'linear-gradient(180deg, var(--bg-light), var(--bg-cream))', borderRadius: '26px', padding: '42px 10px 38px', textAlign: 'center', color: 'var(--text-dark)', boxShadow: 'var(--shadow-md)', position: 'relative', overflow: 'hidden' }}

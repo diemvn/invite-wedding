@@ -8,7 +8,7 @@ const fadeUp = {
 
 export default function Highlights() {
   return (
-    <section style={{ position: 'relative', background: 'linear-gradient(180deg, var(--text-dark), #0e3a55)', padding: '80px 26px 84px' }}>
+    <section style={{ position: 'relative', background: 'linear-gradient(180deg, var(--bg-light), var(--bg-navy))', padding: '80px 26px 84px' }}>
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '38px' }}>
         <div style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--accent-cyan)', fontWeight: 800, marginBottom: '10px' }}>Có gì chờ cả nhà</div>
         <div style={{ fontSize: '30px', fontWeight: 900, letterSpacing: '-0.5px' }}>Đậm chất Nam Phát</div>

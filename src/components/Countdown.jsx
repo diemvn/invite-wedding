@@ -42,7 +42,7 @@ export default function Countdown({ targetDate }) {
   return (
     <section style={{ position: 'relative', background: 'var(--accent-teal)', padding: '8px 22px 76px' }}>
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '26px' }}>
-        <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: '#063b40', fontWeight: 800 }}>Cả nhà mình lên đường sau</div>
+        <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: '#ffffff', fontWeight: 800 }}>Cả nhà mình lên đường sau</div>
       </motion.div>
 
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', maxWidth: '420px', margin: '0 auto' }}>
@@ -52,18 +52,18 @@ export default function Countdown({ targetDate }) {
           { label: 'Phút', value: pad(timeLeft.m) },
           { label: 'Giây', value: pad(timeLeft.s), color: 'var(--accent-orange)' }
         ].map((item, i) => (
-          <div key={i} style={{ background: '#063b40', borderRadius: '18px', padding: '20px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1)' }}>
-            <div style={{ fontSize: '38px', fontWeight: 900, lineHeight: 1, color: item.color || '#fff' }}>
+          <div key={i} style={{ background: '#ffffff', borderRadius: '18px', padding: '20px 6px', textAlign: 'center', boxShadow: 'var(--shadow-md)' }}>
+            <div style={{ fontSize: '38px', fontWeight: 900, lineHeight: 1, color: item.color || 'var(--accent-teal)' }}>
               {item.value}
             </div>
-            <div style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--accent-cyan)', fontWeight: 700, marginTop: '8px' }}>
+            <div style={{ fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700, marginTop: '8px' }}>
               {item.label}
             </div>
           </div>
         ))}
       </motion.div>
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginTop: '22px', fontSize: '14px', fontWeight: 600, color: '#063b40' }}>
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginTop: '22px', fontSize: '14px', fontWeight: 600, color: '#ffffff' }}>
         Dự kiến khởi hành: <span style={{ fontWeight: 800 }}>{dateStr}</span>
       </motion.div>
     </section>

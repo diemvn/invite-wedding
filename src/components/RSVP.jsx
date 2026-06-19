@@ -65,13 +65,13 @@ export default function RSVP({ targetDate }) {
   };
 
   return (
-    <section style={{ position: 'relative', background: 'var(--bg-dark)', padding: '30px 26px 60px', textAlign: 'center' }}>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ background: 'linear-gradient(135deg, var(--accent-blue), var(--accent-teal))', borderRadius: '24px', padding: '34px 24px', boxShadow: 'var(--shadow-lg)', marginBottom: '30px' }}>
+    <section style={{ position: 'relative', background: 'var(--bg-cream)', padding: '30px 26px 60px', textAlign: 'center' }}>
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ background: 'linear-gradient(135deg, var(--accent-orange), #ff983f)', borderRadius: '24px', padding: '34px 24px', boxShadow: 'var(--shadow-lg)', marginBottom: '30px', color: '#fff' }}>
         <div style={{ fontSize: '20px', fontWeight: 900, marginBottom: '6px' }}>Cả nhà mình đi nhé?</div>
         <div style={{ fontSize: '13px', color: '#dbeefb', marginBottom: '22px', lineHeight: 1.5 }}>
           Xác nhận tham gia với Ban Tổ Chức trước ngày <span style={{ fontWeight: 800 }}>{`${rsvpDate.getDate()}/${rsvpDate.getMonth() + 1}`}</span>
         </div>
-        <button onClick={() => setShowPopup(true)} className="btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
+        <button onClick={() => setShowPopup(true)} className="btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', color: 'var(--accent-orange)' }}>
           Xác nhận ngay ✋
         </button>
         <div style={{ marginTop: '16px', fontSize: '12px', color: '#dbeefb' }}>Hotline BTC: <span style={{ fontWeight: 800 }}>028 0000 0000</span></div>
@@ -80,10 +80,10 @@ export default function RSVP({ targetDate }) {
       {/* Accordion cho danh sách */}
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'left' }}>
         {/* Accordion Tham gia */}
-        <div style={{ marginBottom: '10px', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <div style={{ marginBottom: '10px', background: '#fff', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(0,0,0,0.05)', boxShadow: 'var(--shadow-sm)' }}>
           <button 
             onClick={() => toggleAccordion('yes')}
-            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-dark)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
           >
             <span>Đã xác nhận tham gia ({yesList.length})</span>
             <motion.span animate={{ rotate: openAccordion === 'yes' ? 180 : 0 }}>▼</motion.span>
@@ -110,10 +110,10 @@ export default function RSVP({ targetDate }) {
         </div>
 
         {/* Accordion Không tham gia */}
-        <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
+        <div style={{ background: '#fff', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(0,0,0,0.05)', boxShadow: 'var(--shadow-sm)' }}>
           <button 
             onClick={() => toggleAccordion('no')}
-            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+            style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text-dark)', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
           >
             <span>Tiếc quá không đi được ({noList.length})</span>
             <motion.span animate={{ rotate: openAccordion === 'no' ? 180 : 0 }}>▼</motion.span>
@@ -128,7 +128,7 @@ export default function RSVP({ targetDate }) {
               >
                 <div style={{ padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {noList.map(person => (
-                    <div key={person.id} style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.2)', borderRadius: '8px', borderLeft: '3px solid var(--accent-orange)' }}>
+                    <div key={person.id} style={{ padding: '10px 14px', background: 'rgba(0,0,0,0.03)', borderRadius: '8px', borderLeft: '3px solid var(--accent-orange)' }}>
                       <div style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '4px' }}>{person.name}</div>
                       <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Lý do: {person.reason}</div>
                     </div>
@@ -147,22 +147,22 @@ export default function RSVP({ targetDate }) {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(5px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
+            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
           >
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 20 }} 
               animate={{ scale: 1, opacity: 1, y: 0 }} 
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              style={{ background: 'var(--bg-dark)', borderRadius: '24px', padding: '30px 24px', width: '100%', maxWidth: '400px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', position: 'relative' }}
+              style={{ background: '#ffffff', borderRadius: '24px', padding: '30px 24px', width: '100%', maxWidth: '400px', border: '1px solid rgba(0,0,0,0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.1)', position: 'relative' }}
             >
               <button 
                 onClick={() => setShowPopup(false)}
-                style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(0,0,0,0.05)', border: 'none', color: 'var(--text-dark)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
               >
                 ✕
               </button>
               
-              <h3 style={{ margin: '0 0 24px', fontSize: '22px', color: 'var(--text-primary)', textAlign: 'center' }}>Xác nhận tham gia</h3>
+              <h3 style={{ margin: '0 0 24px', fontSize: '22px', color: 'var(--text-dark)', textAlign: 'center' }}>Xác nhận tham gia</h3>
               
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px', textAlign: 'left' }}>
                 <div>
@@ -172,14 +172,14 @@ export default function RSVP({ targetDate }) {
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     placeholder="Nhập tên của bạn..."
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '15px', fontFamily: 'inherit', outline: 'none' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.1)', background: 'rgba(0,0,0,0.02)', color: 'var(--text-dark)', fontSize: '15px', fontFamily: 'inherit', outline: 'none' }}
                   />
                 </div>
 
                 <div>
                   <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: 600 }}>Bạn có tham gia không?</label>
                   <div style={{ display: 'flex', gap: '10px' }}>
-                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'yes' ? 'var(--accent-teal)' : 'rgba(255,255,255,0.1)'}`, background: formData.status === 'yes' ? 'rgba(22,181,196,0.1)' : 'rgba(0,0,0,0.2)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
+                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'yes' ? 'var(--accent-teal)' : 'rgba(0,0,0,0.1)'}`, background: formData.status === 'yes' ? 'rgba(13,148,136,0.1)' : 'rgba(0,0,0,0.02)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
                       <input 
                         type="radio" 
                         name="status" 
@@ -190,7 +190,7 @@ export default function RSVP({ targetDate }) {
                       />
                       <span style={{ fontWeight: formData.status === 'yes' ? 700 : 400, color: formData.status === 'yes' ? 'var(--accent-teal)' : 'var(--text-secondary)', display: 'block' }}>Có, chắc chắn!</span>
                     </label>
-                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'no' ? 'var(--accent-orange)' : 'rgba(255,255,255,0.1)'}`, background: formData.status === 'no' ? 'rgba(247,149,30,0.1)' : 'rgba(0,0,0,0.2)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
+                    <label style={{ flex: 1, boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: `2px solid ${formData.status === 'no' ? 'var(--accent-orange)' : 'rgba(0,0,0,0.1)'}`, background: formData.status === 'no' ? 'rgba(255,107,0,0.1)' : 'rgba(0,0,0,0.02)', cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s' }}>
                       <input 
                         type="radio" 
                         name="status" 
@@ -218,13 +218,13 @@ export default function RSVP({ targetDate }) {
                         onChange={(e) => setFormData({...formData, reason: e.target.value})}
                         placeholder="Chia sẻ lý do bạn không thể tham gia nhé..."
                         rows={3}
-                        style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.2)', color: '#fff', fontSize: '15px', fontFamily: 'inherit', outline: 'none', resize: 'none' }}
+                        style={{ width: '100%', boxSizing: 'border-box', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.1)', background: 'rgba(0,0,0,0.02)', color: 'var(--text-dark)', fontSize: '15px', fontFamily: 'inherit', outline: 'none', resize: 'none' }}
                       />
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <button type="submit" style={{ width: '100%', padding: '14px', borderRadius: '30px', background: 'var(--text-primary)', color: 'var(--bg-dark)', border: 'none', fontSize: '16px', fontWeight: 800, cursor: 'pointer', marginTop: '10px', transition: 'all 0.2s' }}>
+                <button type="submit" style={{ width: '100%', padding: '14px', borderRadius: '30px', background: 'var(--accent-orange)', color: '#fff', border: 'none', fontSize: '16px', fontWeight: 800, cursor: 'pointer', marginTop: '10px', transition: 'all 0.2s', boxShadow: 'var(--shadow-md)' }}>
                   Gửi xác nhận
                 </button>
               </form>

@@ -18,11 +18,11 @@ const imageVariantsRight = {
 
 export default function Story() {
   return (
-    <section style={{ position: 'relative', backgroundColor: 'var(--bg-main, #083791)', padding: '100px 20px', overflow: 'hidden' }}>
+    <section style={{ position: 'relative', backgroundColor: 'var(--bg-main)', padding: '100px 20px', overflow: 'hidden' }}>
       {/* Background Decor */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'linear-gradient(180deg, rgba(8,55,145,0) 0%, #0a2440 60%, #0e3a55 100%)', zIndex: 0 }} />
-      <div style={{ position: 'absolute', top: '10%', left: '-20%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(255,124,17,0.15) 0%, transparent 70%)', filter: 'blur(40px)', zIndex: 0 }} />
-      <div style={{ position: 'absolute', bottom: '20%', right: '-20%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(22,181,196,0.15) 0%, transparent 70%)', filter: 'blur(50px)', zIndex: 0 }} />
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '100%', background: 'linear-gradient(180deg, rgba(255,248,231,0) 0%, #FFF3D6 60%, #FFE4A0 100%)', zIndex: 0 }} />
+      <div style={{ position: 'absolute', top: '10%', left: '-20%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%)', filter: 'blur(40px)', zIndex: 0 }} />
+      <div style={{ position: 'absolute', bottom: '20%', right: '-20%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(50px)', zIndex: 0 }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: '500px', margin: '0 auto' }}>
         {/* Tiêu đề */}
@@ -39,8 +39,8 @@ export default function Story() {
         </motion.p>
 
         {/* Hình minh họa 1 */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariants} style={{ marginBottom: '40px', position: 'relative', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-lg)', border: '4px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 50%)', zIndex: 1 }} />
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariants} style={{ marginBottom: '40px', position: 'relative', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-md)', border: '4px solid #fff' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 50%)', zIndex: 1 }} />
           <img src="/assets/PPQ01243.JPG" alt="Working together" style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block', transform: 'scale(1.02)' }} />
         </motion.div>
 
@@ -54,10 +54,10 @@ export default function Story() {
 
         {/* Cụm Hình minh họa 2 & 3 */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '40px' }}>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariants} style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-md)', border: '4px solid rgba(255,255,255,0.1)' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariants} style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', border: '4px solid #fff' }}>
             <img src="/assets/PPQ09876.JPG" alt="Team smile" style={{ width: '100%', height: '180px', objectFit: 'cover', display: 'block' }} />
           </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariantsRight} style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-md)', marginTop: '30px', border: '4px solid rgba(255,255,255,0.1)' }}>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={imageVariantsRight} style={{ borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', marginTop: '30px', border: '4px solid #fff' }}>
             <img src="/assets/PPQ01273.JPG" alt="Team handshake" style={{ width: '100%', height: '180px', objectFit: 'cover', display: 'block' }} />
           </motion.div>
         </div>
@@ -75,11 +75,11 @@ export default function Story() {
         </motion.div>
 
         {/* Lời dẫn kết nối */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ position: 'relative', padding: '35px 20px', borderRadius: '24px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', textAlign: 'center' }}>
-          <div style={{ position: 'absolute', top: '-18px', left: '50%', transform: 'translateX(-50%)', width: '36px', height: '36px', background: 'var(--accent-teal)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 20px rgba(22,181,196,0.6)' }}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ position: 'relative', padding: '35px 20px', borderRadius: '24px', background: 'rgba(255,255,255,0.7)', border: '1px solid #fff', backdropFilter: 'blur(10px)', textAlign: 'center', boxShadow: 'var(--shadow-md)' }}>
+          <div style={{ position: 'absolute', top: '-18px', left: '50%', transform: 'translateX(-50%)', width: '36px', height: '36px', background: 'var(--accent-teal)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(13,148,136,0.4)' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14"/></svg>
           </div>
-          <p style={{ fontSize: '24px', lineHeight: 1.4, fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+          <p style={{ fontSize: '24px', lineHeight: 1.4, fontWeight: 800, margin: 0, color: 'var(--text-dark)' }}>
             Và bây giờ, là lúc cả nhà cùng nhau...
           </p>
         </motion.div>
