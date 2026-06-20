@@ -31,25 +31,45 @@ export default function IntroGallery() {
       }}
     >
       {/* Top Brand */}
-      <div
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.08 } }
+        }}
         style={{
           zIndex: 20,
           textAlign: 'center', padding: '0 26px'
         }}
       >
-        <div style={{ display: 'inline-block', marginBottom: '14px' }}>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} style={{ display: 'inline-block', marginBottom: '14px' }}>
           <img src="/assets/logo.png" alt="Logo" style={{ width: '150px', maxWidth: '46vw', display: 'block' }} />
+        </motion.div>
+        <div style={{ display: 'flex', justifyContent: 'center', columnGap: '6px', fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: '#d94b00', fontWeight: 800, marginBottom: '6px' }}>
+          {"Album kỷ niệm".split(" ").map((word, index) => (
+            <span key={index} style={{ overflow: 'hidden', display: 'inline-flex' }}>
+              <motion.span 
+                variants={{ hidden: { y: "120%" }, visible: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
+                style={{ display: 'inline-block' }}
+              >
+                {word}
+              </motion.span>
+            </span>
+          ))}
         </div>
-        <div style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: '#d94b00', fontWeight: 800, marginBottom: '6px' }}>
-          Album kỷ niệm
-        </div>
-        <div style={{ fontSize: '18px', fontWeight: 800, color: '#5c3800', lineHeight: 1.3 }}>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} style={{ fontSize: '18px', fontWeight: 800, color: '#5c3800', lineHeight: 1.3 }}>
           Một năm — bao khoảnh khắc<br /> cùng nhau đi qua
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       {/* 3D Carousel Stage */}
-      <div style={{ position: 'relative', width: '100%', flex: 1, display: 'flex', alignItems: 'center', perspective: '1200px', margin: '20px 0' }}>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
+        style={{ position: 'relative', width: '100%', flex: 1, display: 'flex', alignItems: 'center', perspective: '1200px', margin: '20px 0' }}
+      >
         <motion.div
           animate={{ rotateY: [0, -360] }}
           transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
@@ -81,30 +101,45 @@ export default function IntroGallery() {
             );
           })}
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Bottom Title */}
-      <div
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } }
+        }}
         style={{
           zIndex: 25,
           padding: '0 28px', textAlign: 'center'
         }}
       >
-        <div style={{ fontSize: '12px', letterSpacing: '6px', textTransform: 'uppercase', color: '#b55a00', fontWeight: 800 }}>
-          Company Trip
+        <div style={{ display: 'flex', justifyContent: 'center', columnGap: '8px', fontSize: '12px', letterSpacing: '6px', textTransform: 'uppercase', color: '#b55a00', fontWeight: 800 }}>
+          {"Company Trip".split(" ").map((word, index) => (
+            <span key={index} style={{ overflow: 'hidden', display: 'inline-flex' }}>
+              <motion.span 
+                variants={{ hidden: { y: "120%" }, visible: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
+                style={{ display: 'inline-block' }}
+              >
+                {word}
+              </motion.span>
+            </span>
+          ))}
         </div>
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: '56px', lineHeight: 1, fontWeight: 900, letterSpacing: '-2px', color: '#e65c00', margin: '4px 0' }}>
+        <motion.div variants={{ hidden: { opacity: 0, scale: 0.9 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } } }} style={{ fontFamily: 'var(--font-sans)', fontSize: '56px', lineHeight: 1, fontWeight: 900, letterSpacing: '-2px', color: '#e65c00', margin: '4px 0' }}>
           2026
-        </div>
-        <div style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '2px', color: '#5c3800' }}>
+        </motion.div>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '2px', color: '#5c3800' }}>
           NHA TRANG
-        </div>
+        </motion.div>
 
-        {/* Scroll Hint (No animation) */}
-        <div style={{ marginTop: '20px', fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#b55a00', fontWeight: 700 }}>
+        {/* Scroll Hint (Animated fade in) */}
+        <motion.div variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 1, delay: 1.5 } } }} style={{ marginTop: '20px', fontSize: '10px', letterSpacing: '3px', textTransform: 'uppercase', color: '#b55a00', fontWeight: 700 }}>
           Cuộn xuống để xem tiếp ↓
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

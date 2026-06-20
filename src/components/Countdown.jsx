@@ -13,8 +13,8 @@ export default function Countdown({ targetDate }) {
   useEffect(() => {
     const dep = new Date(targetDate);
     if (!isNaN(dep)) {
-      const days = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-      setDateStr(`${days[dep.getDay()]}, ${dep.getDate()}/${dep.getMonth()+1}/${dep.getFullYear()}`);
+      const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      setDateStr(`${days[dep.getDay()]}, ${dep.getDate()}/${dep.getMonth() + 1}/${dep.getFullYear()}`);
     }
 
     const tick = () => {
@@ -40,7 +40,7 @@ export default function Countdown({ targetDate }) {
   const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
   return (
-    <section style={{ position: 'relative', background: 'var(--accent-teal)', padding: '8px 22px 76px' }}>
+    <section style={{ position: 'relative', background: 'var(--accent-teal)', padding: '30px 20px 30px' }}>
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '26px' }}>
         <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: '#ffffff', fontWeight: 800 }}>Cả nhà mình lên đường sau</div>
       </motion.div>
