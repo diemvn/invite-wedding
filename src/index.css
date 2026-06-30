@@ -1,35 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Dancing+Script:wght@700&display=swap');
 
 :root {
-  /* Colors - Bright Theme */
-  --bg-dark: #f8fafc; /* Main light background */
-  --bg-darker: #ffffff; /* Pure white */
-  --bg-navy: #e2e8f0; /* Light accent background */
+  /* Colors - Traditional Vietnamese Wedding */
+  --bg-dark: #FFFDF5;
+  --bg-darker: #ffffff;
+  --bg-navy: #FFE8CC;
   --bg-light: #ffffff;
-  --bg-cream: #fffaf0;
-  --bg-main: #FFF8E7; /* Warm bright background */
+  --bg-cream: #FFF8F0;
+  --bg-main: #FFF3E0;
 
-  --accent-orange: #FF6B00;
-  --accent-cyan: #06b6d4;
-  --accent-teal: #0d9488;
-  --accent-blue: #1e40af;
+  --accent-orange: #C0392B;   /* Đỏ son */
+  --accent-cyan: #D4AF37;     /* Vàng gold */
+  --accent-teal: #8B1A1A;     /* Đỏ đậm */
+  --accent-blue: #7B4800;     /* Nâu vàng */
 
-  --text-primary: #0f172a; /* Dark text for light background */
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --text-dark: #020617;
-  --text-dark-muted: #475569;
+  --text-primary: #3D1A00;
+  --text-secondary: #5C2E00;
+  --text-muted: #7A4A2A;
+  --text-dark: #2C0D00;
+  --text-dark-muted: #7A4A2A;
 
-  /* Typography */
   --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
 
-  /* Shadows - Light Theme Soft Shadows */
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 40px rgba(255, 107, 0, 0.2);
+  --shadow-sm: 0 4px 14px rgba(192, 57, 43, 0.06);
+  --shadow-md: 0 10px 30px rgba(192, 57, 43, 0.1);
+  --shadow-lg: 0 24px 60px rgba(192, 57, 43, 0.15);
+  --shadow-glow: 0 0 40px rgba(212, 175, 55, 0.3);
 
-  /* Radii */
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 26px;

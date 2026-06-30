@@ -1,32 +1,52 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 38 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } }
-};
+const photos = Array.from({ length: 14 }, (_, i) => `/assets/${i + 1}.jpeg`);
 
 export default function Highlights() {
   return (
-    <section style={{ position: 'relative', background: 'linear-gradient(180deg, var(--bg-light), var(--bg-navy))', padding: '80px 20px 30px' }}>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '38px' }}>
-        <div style={{ fontSize: '11px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--accent-cyan)', fontWeight: 800, marginBottom: '10px' }}>Có gì chờ cả nhà</div>
-        <div style={{ fontSize: '30px', fontWeight: 900, letterSpacing: '-0.5px' }}>Đậm chất SGNP</div>
+    <section style={{ background: 'var(--bg-cream)', padding: '60px 20px' }}>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-10%' }}
+        transition={{ duration: 0.8 }}
+        style={{ textAlign: 'center', marginBottom: '32px' }}
+      >
+        <div style={{ fontSize: '11px', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--accent-orange)', fontWeight: 800, marginBottom: '8px' }}>
+          Khoảnh khắc
+        </div>
+        <div style={{ fontSize: '28px', fontWeight: 900, color: 'var(--text-dark)', lineHeight: 1.2 }}>
+          Album cưới
+        </div>
+        <div style={{ width: '40px', height: '3px', background: 'var(--accent-cyan)', margin: '12px auto 0', borderRadius: '2px' }} />
       </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-        {[
-          { emoji: '🏖️', title: 'Team Building biển', desc: 'Cháy hết mình trên cát vàng' },
-          { emoji: '🎉', title: 'Gala Dinner', desc: 'Tiệc tối & bốc thăm trúng thưởng' },
-          { emoji: '🦐', title: 'BBQ hải sản', desc: 'Nướng & thưởng thức bên bờ biển' },
-          { emoji: '🔥', title: 'Lửa trại', desc: 'Đêm gắn kết dưới trời sao' }
-        ].map((item, i) => (
-          <div key={i} className="glass-panel" style={{ padding: '20px 16px' }}>
-            <div style={{ fontSize: '24px', marginBottom: '10px' }}>{item.emoji}</div>
-            <div style={{ fontSize: '15px', fontWeight: 800, marginBottom: '4px' }}>{item.title}</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>{item.desc}</div>
-          </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+        {photos.map((src, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-5%' }}
+            transition={{ duration: 0.6, delay: (i % 4) * 0.08 }}
+            style={{
+              borderRadius: '12px',
+              overflow: 'hidden',
+              border: '3px solid #fff',
+              boxShadow: 'var(--shadow-sm)',
+              aspectRatio: i % 3 === 0 ? '3/4' : '4/3',
+              gridColumn: i === 0 ? 'span 2' : 'auto',
+            }}
+          >
+            <img
+              src={src}
+              alt={`Ảnh cưới ${i + 1}`}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </motion.div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }
