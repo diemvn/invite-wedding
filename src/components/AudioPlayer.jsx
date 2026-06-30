@@ -85,7 +85,7 @@ export default function AudioPlayer({ src }) {
           />
         ))}
       </button>
-      <audio ref={audioRef} src={"./assets/sound.mp3"} loop preload="none" />
+      <audio ref={audioRef} src={src} loop preload="none" />
       <style>{`
         @keyframes snpWave { 
           0%, 100% { transform: scaleY(0.4); } 
