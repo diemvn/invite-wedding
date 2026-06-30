@@ -21,7 +21,7 @@ export default function App() {
       <Highlights />
       <LeadershipMessage />
       <RSVP />
-      <AudioPlayer src="/assets/music.mp3" />
+      <AudioPlayer src="/assets/sound.mp3" />
     </div>
   );
 }

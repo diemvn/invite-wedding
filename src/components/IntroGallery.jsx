@@ -19,7 +19,8 @@ export default function IntroGallery() {
       style={{
         position: "relative",
         height: "100svh",
-        background: "linear-gradient(180deg, #fffdf5 0%, #ffe8cc 62%, #d4af37 100%)",
+        background:
+          "linear-gradient(180deg, #fffdf5 0%, #ffe8cc 62%, #d4af37 100%)",
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
@@ -33,8 +34,11 @@ export default function IntroGallery() {
       <motion.div
         initial="hidden"
         animate="visible"
-        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
-        style={{ zIndex: 20, textAlign: "center", padding: "0 26px" }}
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.08 } },
+        }}
+        style={{ zIndex: 20, textAlign: "center", paddingTop: "50px" }}
       >
         <div
           style={{
@@ -50,9 +54,23 @@ export default function IntroGallery() {
           }}
         >
           {"Thiệp mời hôn lễ".split(" ").map((word, index) => (
-            <span key={index} style={{ overflow: "hidden", display: "inline-flex" }}>
+            <span
+              key={index}
+              style={{
+                overflow: "hidden",
+                display: "inline-flex",
+                paddingTop: "6px",
+                marginTop: "-6px",
+              }}
+            >
               <motion.span
-                variants={{ hidden: { y: "120%" }, visible: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
+                variants={{
+                  hidden: { y: "120%" },
+                  visible: {
+                    y: 0,
+                    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
                 style={{ display: "inline-block" }}
               >
                 {word}
@@ -61,8 +79,16 @@ export default function IntroGallery() {
           ))}
         </div>
         <motion.div
-          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-          style={{ fontSize: "16px", fontWeight: 700, color: "var(--accent-teal)", lineHeight: 1.4 }}
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+          }}
+          style={{
+            fontSize: "16px",
+            fontWeight: 700,
+            color: "var(--accent-teal)",
+            lineHeight: 1.4,
+          }}
         >
           Trân trọng kính mời đến dự lễ vu quy
         </motion.div>
@@ -105,13 +131,13 @@ export default function IntroGallery() {
                   width: "130px",
                   aspectRatio: "3/4",
                   boxShadow: "0 15px 35px rgba(192, 57, 43, 0.25)",
-                  border: "3px solid rgba(212,175,55,0.6)",
                   borderRadius: "16px",
                   backgroundImage: `url(${src})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
-                  WebkitBoxReflect: "below 10px linear-gradient(transparent, transparent 60%, rgba(0,0,0,0.15))",
+                  WebkitBoxReflect:
+                    "below 10px linear-gradient(transparent, transparent 60%, rgba(0,0,0,0.15))",
                 }}
               />
             );
@@ -123,7 +149,12 @@ export default function IntroGallery() {
       <motion.div
         initial="hidden"
         animate="visible"
-        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } } }}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: { staggerChildren: 0.08, delayChildren: 0.5 },
+          },
+        }}
         style={{ zIndex: 25, padding: "0 28px", textAlign: "center" }}
       >
         <div
@@ -139,9 +170,23 @@ export default function IntroGallery() {
           }}
         >
           {"Hôn lễ".split(" ").map((word, index) => (
-            <span key={index} style={{ overflow: "hidden", display: "inline-flex" }}>
+            <span
+              key={index}
+              style={{
+                overflow: "hidden",
+                display: "inline-flex",
+                paddingTop: "6px",
+                marginTop: "-6px",
+              }}
+            >
               <motion.span
-                variants={{ hidden: { y: "120%" }, visible: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
+                variants={{
+                  hidden: { y: "120%" },
+                  visible: {
+                    y: 0,
+                    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
                 style={{ display: "inline-block" }}
               >
                 {word}
@@ -151,7 +196,10 @@ export default function IntroGallery() {
         </div>
 
         <motion.div
-          variants={{ hidden: { opacity: 0, scale: 0.9 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } } }}
+          variants={{
+            hidden: { opacity: 0, scale: 0.9 },
+            visible: { opacity: 1, scale: 1, transition: { duration: 0.6 } },
+          }}
           style={{
             fontFamily: "var(--font-script)",
             fontSize: "54px",
@@ -165,15 +213,33 @@ export default function IntroGallery() {
         </motion.div>
 
         <motion.div
-          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-          style={{ fontSize: "18px", fontWeight: 800, letterSpacing: "2px", color: "var(--accent-teal)" }}
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+          }}
+          style={{
+            fontSize: "18px",
+            fontWeight: 800,
+            letterSpacing: "2px",
+            color: "var(--accent-teal)",
+          }}
         >
           02 . 08 . 2026
         </motion.div>
 
         <motion.div
-          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 1, delay: 1.5 } } }}
-          style={{ marginTop: "20px", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", color: "var(--accent-blue)", fontWeight: 700 }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { duration: 1, delay: 1.5 } },
+          }}
+          style={{
+            marginTop: "20px",
+            fontSize: "10px",
+            letterSpacing: "3px",
+            textTransform: "uppercase",
+            color: "var(--accent-blue)",
+            fontWeight: 700,
+          }}
         >
           Cuộn xuống để xem tiếp ↓
         </motion.div>

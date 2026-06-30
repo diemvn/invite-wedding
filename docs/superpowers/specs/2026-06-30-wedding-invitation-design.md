@@ -59,7 +59,7 @@ Giữ nguyên cấu trúc 8 component, đổi toàn bộ design system và nội
 ## Mapping Component
 
 ### 1. `IntroGallery` → Wedding Hero
-- Carousel 3D dùng ảnh `/assets/1.jpeg` đến `/assets/14.jpeg` (ảnh cưới thực)
+- Carousel 3D dùng 6 ảnh (giữ nguyên số lượng hiện tại): `/assets/1.jpeg` đến `/assets/6.jpeg`
 - Text: "Thiệp mời hôn lễ" (label nhỏ trên) + tên `Đào & Quí` cỡ lớn (Dancing Script)
 - Ngày: `02 . 08 . 2026`
 - Màu nền: gradient từ `#FFFDF5` → `#FFE8C0` (vàng ấm)
