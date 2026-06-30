@@ -17,10 +17,10 @@ export default function App() {
       <IntroGallery />
       <Story />
       <Invitation />
-      <Countdown targetDate="2026-07-15T07:00:00" />
+      <Countdown targetDate="2026-08-02T00:00:00" />
       <Highlights />
       <LeadershipMessage />
-      <RSVP targetDate="2026-07-15T07:00:00" />
+      <RSVP />
       <AudioPlayer src="/assets/music.mp3" />
     </div>
   );

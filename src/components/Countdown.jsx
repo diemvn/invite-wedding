@@ -40,9 +40,9 @@ export default function Countdown({ targetDate }) {
   const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
   return (
-    <section style={{ position: 'relative', background: 'var(--accent-teal)', padding: '30px 20px 30px' }}>
+    <section style={{ position: 'relative', background: 'var(--accent-orange)', padding: '30px 20px 30px' }}>
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '26px' }}>
-        <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: '#ffffff', fontWeight: 800 }}>Cả nhà mình lên đường sau</div>
+        <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: '#ffffff', fontWeight: 800 }}>Hôn lễ diễn ra sau</div>
       </motion.div>
 
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', maxWidth: '420px', margin: '0 auto' }}>
@@ -50,7 +50,7 @@ export default function Countdown({ targetDate }) {
           { label: 'Ngày', value: pad(timeLeft.d) },
           { label: 'Giờ', value: pad(timeLeft.h) },
           { label: 'Phút', value: pad(timeLeft.m) },
-          { label: 'Giây', value: pad(timeLeft.s), color: 'var(--accent-orange)' }
+          { label: 'Giây', value: pad(timeLeft.s), color: 'var(--accent-cyan)' }
         ].map((item, i) => (
           <div key={i} style={{ background: '#ffffff', borderRadius: '18px', padding: '20px 6px', textAlign: 'center', boxShadow: 'var(--shadow-md)' }}>
             <div style={{ fontSize: '38px', fontWeight: 900, lineHeight: 1, color: item.color || 'var(--accent-teal)' }}>
@@ -64,7 +64,7 @@ export default function Countdown({ targetDate }) {
       </motion.div>
 
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-10%" }} variants={fadeUp} style={{ textAlign: 'center', marginTop: '22px', fontSize: '14px', fontWeight: 600, color: '#ffffff' }}>
-        Dự kiến khởi hành: <span style={{ fontWeight: 800 }}>{dateStr}</span>
+        Ngày trọng đại: <span style={{ fontWeight: 800 }}>{dateStr}</span>
       </motion.div>
     </section>
   );
